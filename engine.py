@@ -9,3 +9,19 @@ class Value:
 
     def __repr__(self):
         return f"Value(data={self.data:.4f}, grad={self.grad:.4f})"
+
+    def __add__(self, other):
+        other = as_value(other)
+        return Value(self.data + other.data, (self, other), (1, 1))
+
+    def __mul__(self, other):
+        other = as_value(other)
+        return Value(self.data * other.data, (self, other), (other.data, self.data))
+
+    # Python calls these when the plain number is on the left: 2 + a, 2 * a
+    __radd__ = __add__
+    __rmul__ = __mul__
+
+
+def as_value(x):
+    return x if isinstance(x, Value) else Value(x)
