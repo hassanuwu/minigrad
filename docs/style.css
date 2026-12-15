@@ -1,0 +1,272 @@
+:root {
+  --paper: #f5f5f3;
+  --ink: #1c1c1a;
+  --quiet: #62625d;
+  --line: #d6d6d1;
+  --blue: #2459c4;
+  --orange: #d9661f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 56px 24px 96px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 Geist, system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+p {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+  color: var(--quiet);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px 64px;
+  margin-top: 48px;
+}
+
+#map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: crosshair;
+  touch-action: none; /* a finger draws here instead of scrolling */
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.row > span,
+legend {
+  margin-right: 8px;
+  color: var(--quiet);
+}
+
+fieldset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  float: left; /* lets the legend sit in the same row as its choices */
+  padding: 0;
+}
+
+button,
+label {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+label svg {
+  width: 12px;
+}
+
+label input {
+  position: absolute;
+  opacity: 0;
+}
+
+button:hover:enabled,
+label:hover,
+label:has(:checked) {
+  border-color: var(--ink);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.primary {
+  min-width: 96px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary:hover:enabled {
+  background: #3a3a37;
+}
+
+:focus-visible,
+label:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Same height as the map, so the buttons of both sides line up */
+#network {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  aspect-ratio: 1;
+}
+
+#lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.layer span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--paper);
+  color: var(--quiet);
+}
+
+.neuron {
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.neuron canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.neuron[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+}
+
+dl {
+  display: flex;
+  gap: 40px;
+  margin: 24px 0 0;
+}
+
+dt,
+th {
+  color: var(--quiet);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+dd,
+td {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+dd {
+  font-size: 24px;
+}
+
+#inside {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  min-height: 400px; /* room for the longest table, so the page never jumps when you pick a neuron */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 6px 0;
+  text-align: right;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+tbody th {
+  color: inherit;
+  font-size: 16px;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 32px 16px 64px;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    margin-top: 32px;
+  }
+
+  button,
+  label {
+    padding: 0 12px;
+  }
+
+  #inside {
+    gap: 24px;
+  }
+
+  #network {
+    aspect-ratio: auto;
+    height: 420px;
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Watch a neural network learn</title>
+    <meta name="description" content="Draw two groups of dots and watch a tiny neural network find the border between them." />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="playground.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Watch a neural network learn</h1>
+      <p>Draw two groups of dots and press Train. The network looks for a border between them.</p>
+    </header>
+
+    <main>
+      <section aria-label="Dots">
+        <canvas id="map" role="img" aria-label="Map of the dots, colored by what the network guesses in each spot"></canvas>
+        <div class="row">
+          <fieldset>
+            <legend>Draw</legend>
+            <label><input type="radio" name="group" value="1" checked /><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--blue)" /></svg>Blue</label>
+            <label><input type="radio" name="group" value="-1" /><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l6 6-6 6-6-6z" fill="var(--orange)" /></svg>Orange</label>
+          </fieldset>
+          <button id="clear">Clear</button>
+        </div>
+        <div class="row">
+          <span>Or try</span>
+          <button data-shape="moons">Moons</button>
+          <button data-shape="circle">Circle</button>
+          <button data-shape="corners">Corners</button>
+        </div>
+      </section>
+
+      <section aria-label="Network">
+        <div id="network">
+          <svg id="lines" aria-hidden="true"></svg>
+        </div>
+        <div class="row">
+          <button id="train" class="primary">Train</button>
+          <button id="step">One round</button>
+          <button id="reset">Start over</button>
+        </div>
+        <dl>
+          <div><dt>Round</dt><dd id="round"></dd></div>
+          <div><dt>Error</dt><dd id="error"></dd></div>
+          <div><dt>Correct</dt><dd id="correct"></dd></div>
+        </dl>
+      </section>
+
+      <section id="inside" aria-labelledby="neuron-name">
+        <div>
+          <h2 id="neuron-name"></h2>
+          <p>Click any neuron in the network to look inside it. Its small picture shows where it says blue and where it says orange.</p>
+          <p>It multiplies each input by a weight, adds the results and the bias, and squashes the total to between -1 and 1.</p>
+          <p>The gradient says how the error moves when you nudge that number up. Training moves every number the opposite way.</p>
+        </div>
+        <table>
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">Weight</th><th scope="col">Gradient</th><th scope="col">Next move</th></tr>
+          </thead>
+          <tbody id="numbers"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

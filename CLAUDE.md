@@ -23,12 +23,14 @@ Musa can change your role at any time by saying so.
 
 **Builder rules**
 - One idea per commit, with a clear message. Simple code over clever code.
+- `docs/` is the playground: plain HTML, CSS and JavaScript, no build step. `docs/engine.js` and `docs/nn.js` are twins of the Python files: change both, `test_twin.py` (needs Node) compares them.
 - `engine.py` and `nn.py` use only the Python standard library. `train.py` may also use matplotlib.
 - Run the tests before every commit.
 
 ## Commands (Windows: use `py`, not `python`)
 - `py -m unittest` runs all the tests
 - `py train.py` trains the network and saves `result.png`
+- `py -m http.server --directory docs` opens the playground at http://localhost:8000
 
 ## Lessons
 1. `Value`: a number that remembers how it was made (`engine.py`)
@@ -38,3 +40,4 @@ Musa can change your role at any time by saying so.
 5. Checking the gradients by nudging (`test_engine.py`)
 6. Neuron, Layer, MLP (`nn.py`, `test_nn.py`)
 7. The training loop (`train.py`)
+8. The playground (`docs/`): the same engine in JavaScript, and what each neuron sees
