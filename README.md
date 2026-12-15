@@ -8,11 +8,14 @@ Inspired by [karpathy/micrograd](https://github.com/karpathy/micrograd).
 The background color is the network's guess for every spot. It starts with 75 of 100 dots correct and ends with all 100.
 These are the same dots it trained on.
 
+**[Try the playground in your browser](https://hassanuwu.github.io/my-micrograd/)**
+
 ## Playground
 ![The playground after training](playground.jpg)
 
 Draw your own dots, train the network live, and click any neuron to see its weights and gradients.
 It runs on a JavaScript twin of the Python engine, and a test checks that both give the same gradients.
+To run it on your own computer:
 
 ```
 python -m http.server --directory docs

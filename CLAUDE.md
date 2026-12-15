@@ -32,6 +32,10 @@ Musa can change your role at any time by saying so.
 - `py train.py` trains the network and saves `result.png`
 - `py -m http.server --directory docs` opens the playground at http://localhost:8000
 
+## Links
+- **Repo:** https://github.com/hassanuwu/my-micrograd
+- **Live playground:** https://hassanuwu.github.io/my-micrograd/ (GitHub Pages, updates from `docs/` on every push to `main`)
+
 ## Lessons
 1. `Value`: a number that remembers how it was made (`engine.py`)
 2. Add and multiply, and the slope of each
