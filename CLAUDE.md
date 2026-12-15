@@ -27,7 +27,7 @@ Musa can change your role at any time by saying so.
 - Run the tests before every commit.
 
 ## Commands (Windows: use `py`, not `python`)
-- `py test_engine.py` runs the tests
+- `py -m unittest` runs all the tests
 - `py train.py` trains the network and saves `result.png`
 
 ## Lessons
@@ -36,5 +36,5 @@ Musa can change your role at any time by saying so.
 3. `backward()`: the chain rule, from the end to the start
 4. More math: power, minus, divide, tanh, relu
 5. Checking the gradients by nudging (`test_engine.py`)
-6. Neuron, Layer, MLP (`nn.py`)
+6. Neuron, Layer, MLP (`nn.py`, `test_nn.py`)
 7. The training loop (`train.py`)
