@@ -1,3 +1,6 @@
+import math
+
+
 class Value:
     """A number that remembers which numbers it was made from."""
 
@@ -17,6 +20,35 @@ class Value:
     def __mul__(self, other):
         other = as_value(other)
         return Value(self.data * other.data, (self, other), (other.data, self.data))
+
+    def __pow__(self, power):
+        # power is a plain number, not a Value
+        return Value(self.data**power, (self,), (power * self.data ** (power - 1),))
+
+    def tanh(self):
+        """Squash any number to between -1 and 1."""
+        t = math.tanh(self.data)
+        return Value(t, (self,), (1 - t**2,))
+
+    def relu(self):
+        """Keep positive numbers, turn negative ones into 0."""
+        return Value(max(0, self.data), (self,), (1 if self.data > 0 else 0,))
+
+    # The rest is built from the operations above, so their slopes come for free
+    def __neg__(self):
+        return self * -1
+
+    def __sub__(self, other):
+        return self + -other
+
+    def __rsub__(self, other):
+        return other + -self
+
+    def __truediv__(self, other):
+        return self * as_value(other) ** -1
+
+    def __rtruediv__(self, other):
+        return other * self**-1
 
     # Python calls these when the plain number is on the left: 2 + a, 2 * a
     __radd__ = __add__
