@@ -22,6 +22,27 @@ class Value:
     __radd__ = __add__
     __rmul__ = __mul__
 
+    def backward(self):
+        """Fill in .grad for every number that this one was made from."""
+        order = []
+        seen = set()
+
+        # shortcut: recursion stops near 1000 chained operations, use a loop with a stack for bigger networks
+        def visit(value):
+            if value not in seen:
+                seen.add(value)
+                for parent in value.parents:
+                    visit(parent)
+                order.append(value)  # added only after all its parents
+
+        visit(self)
+
+        self.grad = 1.0  # moving the result by 1 moves the result by 1
+        for value in reversed(order):
+            for parent, slope in zip(value.parents, value.slopes):
+                # += because one number can be used in several places
+                parent.grad += slope * value.grad
+
 
 def as_value(x):
     return x if isinstance(x, Value) else Value(x)
