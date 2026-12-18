@@ -1,4 +1,4 @@
-# my-micrograd
+# minigrad
 
 A tiny neural network library in plain Python, made to understand how training really works.
 Inspired by [karpathy/micrograd](https://github.com/karpathy/micrograd).
@@ -8,7 +8,7 @@ Inspired by [karpathy/micrograd](https://github.com/karpathy/micrograd).
 The background color is the network's guess for every spot. It starts with 75 of 100 dots correct and ends with all 100.
 These are the same dots it trained on.
 
-**[Try the playground in your browser](https://hassanuwu.github.io/my-micrograd/)**
+**[Try the playground in your browser](https://hassanuwu.github.io/minigrad/)**
 
 ## Playground
 ![The playground after training](playground.jpg)
