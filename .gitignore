@@ -1,1 +1,4 @@
 __pycache__/
+paintings/
+painting_model.json
+prediction.png
