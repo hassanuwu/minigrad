@@ -35,6 +35,8 @@ class TestGradients(unittest.TestCase):
         self.check(lambda a: a.tanh(), 0.5)
         self.check(lambda a: a.relu(), 2.0)
         self.check(lambda a: a.relu(), -2.0)
+        self.check(lambda a: a.exp(), 0.7)
+        self.check(lambda a: a.log(), 2.3)
 
     def test_plain_number_on_the_left(self):
         self.check(lambda a: 5 + a, 2.0)

@@ -26,6 +26,13 @@ class TestNetwork(unittest.TestCase):
             p.data -= 0.01 * p.grad
         self.assertLess(error().data, before.data)
 
+    def test_last_linear_outputs_are_not_squashed(self):
+        network = MLP([2, 1], last_linear=True)
+        for p in network.parameters():
+            p.data = 2.0
+        (out,) = network([2.0, 2.0])
+        self.assertGreater(out.data, 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

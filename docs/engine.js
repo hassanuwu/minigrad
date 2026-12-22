@@ -21,6 +21,15 @@ export class Value {
     return new Value(t, [this], [1 - t ** 2]);
   }
 
+  exp() {
+    const e = Math.exp(this.data);
+    return new Value(e, [this], [e]);
+  }
+
+  log() {
+    return new Value(Math.log(this.data), [this], [1 / this.data]);
+  }
+
   backward() {
     const order = [];
     const seen = new Set();

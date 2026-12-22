@@ -3,21 +3,27 @@
 import { Value } from "./engine.js";
 
 class Neuron {
-  constructor(inputCount) {
+  constructor(inputCount, linear = false) {
     this.weights = Array.from({ length: inputCount }, () => new Value(Math.random() * 2 - 1));
     this.bias = new Value(0);
+    this.linear = linear;
   }
 
   output(inputs) {
-    return this.weights.reduce((total, weight, i) => total.add(weight.mul(inputs[i])), this.bias).tanh();
+    const total = this.weights.reduce((total, weight, i) => total.add(weight.mul(inputs[i])), this.bias);
+    return this.linear ? total : total.tanh();
   }
 }
 
 export class MLP {
-  constructor(sizes) {
+  // Set lastLinear when the outputs are raw class scores (for softmax).
+  constructor(sizes, lastLinear = false) {
+    const last = sizes.length - 2;
     this.layers = sizes
       .slice(1)
-      .map((neuronCount, i) => Array.from({ length: neuronCount }, () => new Neuron(sizes[i])));
+      .map((neuronCount, i) =>
+        Array.from({ length: neuronCount }, () => new Neuron(sizes[i], lastLinear && i === last)),
+      );
   }
 
   // The outputs of every layer, so the page can show what each neuron sees. The last one is the guess.

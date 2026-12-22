@@ -34,6 +34,15 @@ class Value:
         """Keep positive numbers, turn negative ones into 0."""
         return Value(max(0, self.data), (self,), (1 if self.data > 0 else 0,))
 
+    def exp(self):
+        """e raised to this number (used to turn scores into probabilities)."""
+        e = math.exp(self.data)
+        return Value(e, (self,), (e,))
+
+    def log(self):
+        """Natural log of a positive number (used to measure probability error)."""
+        return Value(math.log(self.data), (self,), (1 / self.data,))
+
     # The rest is built from the operations above, so their slopes come for free
     def __neg__(self):
         return self * -1
