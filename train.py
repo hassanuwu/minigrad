@@ -4,6 +4,7 @@ import math
 import random
 
 import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap, to_rgb
 
 from nn import MLP
 
@@ -11,6 +12,16 @@ DOTS_PER_GROUP = 50
 ROUNDS = 200
 LEARNING_RATE = 0.5  # how big a step each number takes
 EDGES = (-1.5, 2.5, -1.0, 1.5)  # left, right, bottom, top of the picture
+
+# The playground's colors: -1 is orange, 0 is paper, 1 is blue (softened so the dots stand out)
+PAPER, BLUE, ORANGE = "#f5f5f3", "#2459c4", "#d9661f"
+
+
+def soften(color):
+    return [0.75 * c + 0.25 * p for c, p in zip(to_rgb(color), to_rgb(PAPER))]
+
+
+MAP_COLORS = LinearSegmentedColormap.from_list("playground", [soften(ORANGE), PAPER, soften(BLUE)])
 
 
 def make_moons():
@@ -54,9 +65,13 @@ def save_picture(network, dots, groups):
     ys = [bottom + (top - bottom) * i / (size - 1) for i in range(size)]
     guesses = [[network((x, y))[0].data for x in xs] for y in ys]
 
-    plt.contourf(xs, ys, guesses, levels=20, cmap="RdBu", vmin=-1, vmax=1)
-    plt.scatter(*zip(*dots), c=groups, cmap="RdBu", edgecolors="black")
-    plt.savefig("result.png", dpi=120)
+    fig, ax = plt.subplots(figsize=(8, 5), facecolor=PAPER)
+    ax.imshow(guesses, extent=EDGES, origin="lower", cmap=MAP_COLORS, vmin=-1, vmax=1, interpolation="bicubic")
+    for group, color, marker in ((1, BLUE, "o"), (-1, ORANGE, "D")):
+        mine = [dot for dot, g in zip(dots, groups) if g == group]
+        ax.scatter(*zip(*mine), c=color, marker=marker, s=34, edgecolors="white", linewidths=1.2)
+    ax.axis("off")
+    fig.savefig("result.png", dpi=160, bbox_inches="tight", pad_inches=0.15, facecolor=PAPER)
 
 
 if __name__ == "__main__":

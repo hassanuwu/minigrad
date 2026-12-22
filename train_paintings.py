@@ -51,38 +51,44 @@ def evaluate(network, dataset):
 
 def save_chart(history, matrix, classes):
     import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.5))
+    # The playground's colors
+    paper, ink, quiet, line, blue, orange = "#f5f5f3", "#1c1c1a", "#62625d", "#d6d6d1", "#2459c4", "#d9661f"
+    plt.rcParams.update({
+        "font.family": ["Segoe UI", "DejaVu Sans"], "text.color": ink, "axes.labelcolor": quiet,
+        "xtick.color": quiet, "ytick.color": quiet, "axes.edgecolor": line,
+    })
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6.2), facecolor=paper, gridspec_kw={"width_ratios": [1, 1.15]})
 
     rounds = [h["round"] for h in history]
-    ax1.plot(rounds, [h["train_loss"] for h in history], label="Train loss", linewidth=2)
-    ax1.plot(rounds, [h["test_loss"] for h in history], label="Unseen test loss", linewidth=2, linestyle="--")
-    ax1.set_title("my-micrograd training loss (softmax cross-entropy)")
+    ax1.set_facecolor(paper)
+    ax1.plot(rounds, [h["train_loss"] for h in history], color=blue, linewidth=2.2, label="Training pictures")
+    ax1.plot(rounds, [h["test_loss"] for h in history], color=orange, linewidth=2.2, label="Unseen test pictures")
+    ax1.set_title(f"Error while learning  ·  {history[-1]['test_acc'] * 100:.0f}% right on unseen pictures",
+                  loc="left", fontsize=14, pad=14)
     ax1.set_xlabel("Round")
-    ax1.set_ylabel("Loss (lower is better)")
-    ax1.legend()
-    ax1.grid(alpha=0.3)
+    ax1.set_ylabel("Cross-entropy error")
+    ax1.legend(frameon=False, labelcolor=quiet)
+    ax1.grid(color=line, linewidth=0.8)
+    ax1.spines[["top", "right"]].set_visible(False)
 
-    ax1_acc = ax1.twinx()
-    ax1_acc.plot(rounds, [h["test_acc"] * 100 for h in history], color="#2ca02c", alpha=0.7, label="Test accuracy %")
-    ax1_acc.set_ylabel("Accuracy %", color="#2ca02c")
-    ax1_acc.set_ylim(0, 105)
-
-    im = ax2.imshow(matrix, cmap="Blues")
-    short = [c if len(c) <= 18 else c[:16] + "…" for c in classes]
-    ax2.set_xticks(range(len(classes)), short, rotation=35, ha="right", fontsize=8)
-    ax2.set_yticks(range(len(classes)), short, fontsize=8)
-    ax2.set_xlabel("Predicted painting")
-    ax2.set_ylabel("Actual painting")
-    ax2.set_title("Confusion matrix (unseen distorted test views)")
+    ax2.imshow(matrix, cmap=LinearSegmentedColormap.from_list("paper_blue", [paper, blue]))
+    ax2.set_xticks(range(len(classes)), classes, rotation=35, ha="right", fontsize=9)
+    ax2.set_yticks(range(len(classes)), classes, fontsize=9)
+    ax2.set_xlabel("Guessed painting")
+    ax2.set_ylabel("Real painting")
+    ax2.set_title("What it guessed for each unseen picture", loc="left", fontsize=14, pad=14)
+    ax2.tick_params(length=0)
+    ax2.spines[:].set_visible(False)
+    top = max(max(row) for row in matrix)
     for r, row in enumerate(matrix):
         for c, val in enumerate(row):
-            color = "white" if val > max(max(rw) for rw in matrix) * 0.5 else "black"
-            ax2.text(c, r, str(val), ha="center", va="center", color=color, fontsize=9)
-    fig.colorbar(im, ax=ax2, fraction=0.046, pad=0.04)
+            if val:
+                ax2.text(c, r, str(val), ha="center", va="center", fontsize=10, color=paper if val > top / 2 else ink)
 
-    fig.tight_layout()
-    fig.savefig(RESULT_PLOT, dpi=130)
+    fig.tight_layout(w_pad=4)
+    fig.savefig(RESULT_PLOT, dpi=150, facecolor=paper)
     print(f"Saved training chart to {RESULT_PLOT}")
 
 
