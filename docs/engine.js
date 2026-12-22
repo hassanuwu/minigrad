@@ -24,15 +24,20 @@ export class Value {
   backward() {
     const order = [];
     const seen = new Set();
+    const stack = [[this, false]];
 
-    function visit(value) {
-      if (seen.has(value)) return;
-      seen.add(value);
-      value.parents.forEach(visit);
-      order.push(value); // added only after all its parents
+    while (stack.length > 0) {
+      const [value, expanded] = stack.pop();
+      if (expanded) {
+        order.push(value); // added only after all its parents
+      } else if (!seen.has(value)) {
+        seen.add(value);
+        stack.push([value, true]);
+        for (const parent of value.parents) {
+          if (!seen.has(parent)) stack.push([parent, false]);
+        }
+      }
     }
-
-    visit(this);
 
     this.grad = 1; // moving the result by 1 moves the result by 1
     for (const value of order.reverse()) {

@@ -58,16 +58,18 @@ class Value:
         """Fill in .grad for every number that this one was made from."""
         order = []
         seen = set()
+        stack = [(self, False)]
 
-        # shortcut: recursion stops near 1000 chained operations, use a loop with a stack for bigger networks
-        def visit(value):
-            if value not in seen:
-                seen.add(value)
-                for parent in value.parents:
-                    visit(parent)
+        while stack:
+            value, expanded = stack.pop()
+            if expanded:
                 order.append(value)  # added only after all its parents
-
-        visit(self)
+            elif value not in seen:
+                seen.add(value)
+                stack.append((value, True))
+                for parent in value.parents:
+                    if parent not in seen:
+                        stack.append((parent, False))
 
         self.grad = 1.0  # moving the result by 1 moves the result by 1
         for value in reversed(order):

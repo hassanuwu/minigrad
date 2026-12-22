@@ -48,6 +48,15 @@ class TestGradients(unittest.TestCase):
     def test_long_formula(self):
         self.check(lambda a, b, c: ((a * b + c).tanh() / (a**2 + 1) - b) * (c - a), 0.7, -1.2, 0.4)
 
+    def test_deep_chain_no_recursion_error(self):
+        x = Value(1.0)
+        y = x
+        for _ in range(2000):
+            y = y + 0.5
+        y.backward()
+        self.assertEqual(y.data, 1001.0)
+        self.assertEqual(x.grad, 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()
